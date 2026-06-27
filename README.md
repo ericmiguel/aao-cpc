@@ -2,6 +2,16 @@
 
 Fetches, processes, and plots the AAO (Antarctic Oscillation) meteorological index from CPC.
 
+
+| CDAS Daily Index                                              | Monthly Index                                                 |
+| ------------------------------------------------------------- | ------------------------------------------------------------- |
+| ![CDAS Daily](plots/aao_cdas_daily_2011-06-26_2026-06-24.png) | ![Monthly](plots/aao_monthly_index_2011-07-01_2026-06-01.png) |
+
+| GFS Forecast                                  | GEFS Forecast                                   |
+| --------------------------------------------- | ----------------------------------------------- |
+| ![GFS](plots/aao_gfs_forecast_2026-06-26.png) | ![GEFS](plots/aao_gefs_forecast_2026-06-26.png) |
+
+
 ## Installation
 
 ```bash
@@ -46,3 +56,4 @@ uv run aao plot cdas [--start YYYY-MM-DD] [--end YYYY-MM-DD]
 uv run aao plot gefs [--init YYYY-MM-DD]
 uv run aao plot gfs  [--init YYYY-MM-DD]
 ```
+
