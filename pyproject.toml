@@ -1,0 +1,77 @@
+[project]
+name = "aao-cpc"
+version = "0.1.0"
+description = "AAO meteorological index data fetcher, processor, and plotter"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.28.0",
+    "polars>=1.0.0",
+    "plotnine>=0.14.0",
+    "kaleido>=0.2.1",
+    "pyarrow>=24.0.0",
+    "typer>=0.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyrefly>=1.0.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort (import ordering)
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "ARG", # flake8-unused-arguments
+    "PTH", # flake8-use-pathlib
+    "ERA", # eradicate (commented code)
+    "PLC", # pylint convention
+    "PLE", # pylint error
+    "PLR", # pylint refactor
+    "PLW", # pylint warning
+    "RUF", # ruff-specific rules
+    "TCH", # flake8-type-checking
+]
+ignore = ["B008"]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.isort]
+known-first-party = ["aao"]
+force-single-line = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.uv]
+required-version = ">=0.6.0"
+compile-bytecode = true
+
+[tool.pyrefly]
+python_version = "3.13"
+python_platform = "linux"
+strict = true
+warn_unused_ignores = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aao"]
+
+[project.scripts]
+aao = "aao.__main__:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
